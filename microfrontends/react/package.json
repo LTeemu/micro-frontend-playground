@@ -1,0 +1,24 @@
+{
+    "name": "@mfe/react",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./index.d.ts",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "dependencies": {
+        "@mfe/shared": "^0.0.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "react-to-webcomponent": "^2.0.0"
+    },
+    "devDependencies": {
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^4.2.1",
+        "typescript": "^5.9.3"
+    }
+}

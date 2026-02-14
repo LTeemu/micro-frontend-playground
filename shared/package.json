@@ -1,0 +1,15 @@
+{
+    "name": "@mfe/shared",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "main": "./index.js",
+    "module": "./index.js",
+    "types": "./index.d.ts",
+    "scripts": {
+        "build": "tsc"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0"
+    }
+}

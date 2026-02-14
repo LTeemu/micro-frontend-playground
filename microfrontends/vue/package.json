@@ -1,0 +1,19 @@
+{
+    "name": "@mfe/vue",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./index.d.ts",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "dependencies": {
+        "@mfe/shared": "^0.0.0",
+        "vue": "^3.4.0"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^5.0.0"
+    }
+}

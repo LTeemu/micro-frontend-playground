@@ -1,0 +1,104 @@
+:root {
+    /* Common Tokens */
+    --card-radius: 24px;
+    --card-padding: 32px;
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-blur: 16px;
+}
+
+/* Dark Theme (Default) */
+:root,
+[data-theme='dark'] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #818cf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    --btn-text: #ffffff;
+    --btn-bg-inactive: rgba(255, 255, 255, 0.05);
+    --mesh-1: #0f172a;
+    --mesh-2: #1e293b;
+    --mesh-3: #334155;
+}
+
+/* Light Theme */
+[data-theme='light'] {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --accent-primary: #2563eb;
+    --accent-secondary: #7c3aed;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --btn-text: #ffffff;
+    --btn-bg-inactive: rgba(0, 0, 0, 0.05);
+    --mesh-1: #f8fafc;
+    --mesh-2: #e2e8f0;
+    --mesh-3: #cbd5e1;
+}
+
+/* Aurora (Colorful) Theme */
+[data-theme='aurora'] {
+    --bg-primary: #4c1d95;
+    --bg-secondary: #7c3aed;
+    --accent-primary: #fbbf24;
+    --accent-secondary: #f472b6;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --btn-text: #000000;
+    --btn-bg-inactive: rgba(255, 255, 255, 0.1);
+    --mesh-1: #4c1d95;
+    --mesh-2: #db2777;
+    --mesh-3: #2563eb;
+}
+
+/* Base Glass Class Utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+/* Centralized Watermark Logic */
+.framework-watermark {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: var(--wm-opacity, 0.3);
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(var(--wm-rotate, -15deg)) scale(var(--wm-scale, 1));
+    transition: var(--transition-smooth);
+}
+
+.framework-watermark svg {
+    width: var(--wm-svg-size, 80%);
+    height: auto;
+    max-height: var(--wm-svg-size, 80%);
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.1));
+}
+
+.glass-panel:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-4px);
+}

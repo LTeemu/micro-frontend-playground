@@ -1,0 +1,21 @@
+{
+    "name": "micro-frontend-playground-root",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "workspaces": [
+        "host",
+        "shared",
+        "microfrontends/*",
+        "backends/*"
+    ],
+    "scripts": {
+        "dev": "npm run dev:host",
+        "dev:host": "npm run dev -w host",
+        "build:all": "npm run build -ws",
+        "install:all": "npm install"
+    },
+    "devDependencies": {
+        "vite": "^6.0.0"
+    }
+}
