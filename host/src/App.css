@@ -3,6 +3,9 @@
   margin: 0 auto;
   padding: 4rem 2rem;
   text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .dashboard-header {
@@ -46,10 +49,188 @@
   font-weight: 400;
 }
 
+.dashboard-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+  flex: 1;
+  position: relative;
+}
+
+.floating-monitor-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: var(--btn-text);
+  border: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+}
+
+.monitor-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+.monitor-modal.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.monitor-modal-content {
+  width: min(1200px, 92vw);
+  height: min(800px, 88vh);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1rem;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.monitor-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--btn-text);
+  cursor: pointer;
+}
+
+.sidebar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: calc(100vh - 8rem);
+  z-index: 2;
+  width: 380px;
+  min-width: 380px;
+}
+
+.sidebar.closed {
+  transform: translateX(calc(-100% + 40px));
+}
+
+.sidebar-list-wrapper {
+  max-width: 380px;
+  overflow: hidden;
+  transition: max-width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              margin 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-list-wrapper.closed {
+  max-width: 0;
+  margin-right: -1.5rem; /* Match gap */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-toggle {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+  color: var(--btn-text) !important;
+  border: none !important;
+  padding: 0.5rem !important;
+  border-radius: 8px !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3) !important;
+  flex-shrink: 0 !important;
+  z-index: 10;
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+}
+
+.sidebar.closed .sidebar-toggle {
+  transform: rotate(180deg);
+}
+
+.sidebar-toggle:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5) !important;
+}
+
+.sidebar-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 3rem 1rem 1rem 1rem; /* leave room for top-left button */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Sidebar tab buttons at top */
+.sidebar .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.sidebar .tab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sidebar .tab.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  border-color: transparent;
+  color: var(--btn-text);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .dashboard-content {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  flex: 1;
 }
 
 .widget-container {
@@ -84,7 +265,7 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   background: rgba(255, 255, 255, 0.08);
 
-  --wm-opacity: 1;
+  --wm-opacity: 0.7;
   --wm-rotate: 0deg;
   --wm-scale: 1.1;
 }
@@ -93,7 +274,6 @@
   margin-top: 0;
   font-size: 1rem;
   color: var(--accent-primary);
-  text-transform: uppercase;
   letter-spacing: 0.2em;
   font-weight: 700;
 }
@@ -144,4 +324,40 @@ button:hover {
   .logo.react {
     animation: logo-spin infinite 20s linear;
   }
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Skeleton Loading State (Ghost Load Pattern) */
+.widget-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  /* We don't need min-height here because the 'ghost' content stretches the container */
+}
+
+.system-center-panel {
+  background: rgba(0, 5, 0, 0.6) !important;
+  border: 1px solid rgba(0, 255, 65, 0.3) !important;
+  border-radius: 12px;
+  padding: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.system-command-card {
+  background: rgba(0, 5, 0, 0.6) !important;
+  border: 1px solid rgba(0, 255, 65, 0.3) !important;
+}
+
+.system-command-card h3 {
+  color: #00ff41 !important;
 }

@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react'
-import { sharedStore } from '@mfe/shared'
+import { sharedStateQueue } from '@mfe/shared'
 
 export function useSharedCount() {
-    const [count, setCount] = useState(sharedStore.getCount())
+    const [count, setCount] = useState<number>(sharedStateQueue.getState())
 
     useEffect(() => {
-        // Subscribe to store changes
-        const unsubscribe = sharedStore.subscribe((newCount) => {
-            setCount(newCount)
+        // Subscribe to queue/store changes
+        const unsubscribe = sharedStateQueue.subscribe((newCount) => {
+            setCount(newCount as unknown as number)
         })
 
         return unsubscribe
     }, [])
 
-    return [count, sharedStore.increment] as const
+    const increment = () => { void sharedStateQueue.dispatch({ type: 'INCREMENT' }) }
+
+    return [count, increment] as const
 }

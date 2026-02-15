@@ -1,9 +1,13 @@
 <template>
-  <div class="vue-widget" style="position: relative;">
+  <div ref="container" class="vue-widget-container" style="position: relative;">
     <div style="position: relative; z-index: 1;">
       <h3>Vue Widget</h3>
       <p>This is a Vue component inside a Web Component.</p>
-      <button @click="increment">Count is {{ count }}</button>
+      <div class="counter-controls">
+        <button @click="decrement" class="btn-secondary">-1</button>
+        <div class="count-display">Count is {{ count }}</div>
+        <button @click="increment" class="btn-primary">+1</button>
+      </div>
     </div>
     <div class="framework-watermark">
       <svg viewBox="0 0 256 221" xmlns="http://www.w3.org/2000/svg">
@@ -16,13 +20,15 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { sharedStore } from '@mfe/shared'
+import { sharedStateQueue, eventBus } from '@mfe/shared'
 
-const count = ref(sharedStore.getCount())
+const count = ref(sharedStateQueue.getState())
+const container = ref(null)
 let unsubscribe
 
 onMounted(() => {
-  unsubscribe = sharedStore.subscribe((newCount) => {
+  // 1. Listeners
+  unsubscribe = sharedStateQueue.subscribe((newCount) => {
     count.value = newCount
   })
 })
@@ -31,42 +37,76 @@ onUnmounted(() => {
   if (unsubscribe) unsubscribe()
 })
 
-const increment = () => sharedStore.increment()
+const increment = () => {
+  eventBus.emit('MFE_COUNT_REQUEST', {
+    framework: 'Vue',
+    type: 'INCREMENT'
+  })
+}
+
+const decrement = () => {
+  eventBus.emit('MFE_COUNT_REQUEST', {
+    framework: 'Vue',
+    type: 'DECREMENT'
+  })
+}
 </script>
 
 <style>
 @import '@mfe/shared/theme.css';
 
-.vue-widget {
+.vue-widget-container {
   padding: var(--card-padding);
   font-family: inherit;
   color: var(--text-primary);
   text-align: left;
   position: relative;
-  --wm-svg-size: 80%;
+  transition: all 0.5s ease;
+  border-radius: 12px;
 }
+
+.vue-widget-container.is-glowing {
+  box-shadow: inset 0 0 50px rgba(66, 184, 131, 0.3), 0 0 20px rgba(66, 184, 131, 0.4);
+  background: rgba(66, 184, 131, 0.05) !important;
+}
+
 h3 {
   color: #42b883; 
   margin-bottom: 1rem;
   font-size: 1.25rem;
 }
+
 p {
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
 }
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.count-display {
+  font-weight: 600;
+}
+
 button {
-  padding: 0.75rem 1.5rem;
-  background: #42b883;
+  padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
   color: white;
-  transition: var(--transition-smooth);
+  transition: all 0.3s ease;
 }
+
+.btn-primary { background: #42b883; }
+.btn-secondary { background: rgba(66, 184, 131, 0.1); color: #42b883; border: 1px solid #42b883; }
+
 button:hover {
   filter: brightness(1.1);
-  transform: scale(1.02);
+  transform: translateY(-2px);
 }
 
 .framework-watermark {

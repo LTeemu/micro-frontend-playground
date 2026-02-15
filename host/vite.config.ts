@@ -16,6 +16,7 @@ export default defineConfig({
       '@mfe/vue': path.resolve(__dirname, '../microfrontends/vue/src/main.ts'),
       '@mfe/lit': path.resolve(__dirname, '../microfrontends/lit/src/main.ts'),
       '@mfe/angular': path.resolve(__dirname, '../microfrontends/angular/src/main.ts'),
+      '@mfe/vanilla': path.resolve(__dirname, '../microfrontends/vanilla/src/main.ts'),
     },
   },
 })

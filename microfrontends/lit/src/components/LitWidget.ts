@@ -1,12 +1,12 @@
 import { LitElement, html, css } from 'lit'
-import { sharedStore } from '@mfe/shared'
+import { sharedStateQueue, eventBus } from '@mfe/shared'
 
 export class LitWidget extends LitElement {
-  count: number = sharedStore.getCount()
+  count: number = sharedStateQueue.getState()
   private _unsubscribe?: () => void
 
   static properties = {
-    count: { type: Number }
+    count: { type: Number },
   }
 
   static styles = css`
@@ -27,23 +27,33 @@ export class LitWidget extends LitElement {
       margin-bottom: 1.5rem;
       font-size: 1.25rem;
     }
-    p {
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+
+    .count-display {
+      font-weight: 600;
+    }
+
     button {
-      padding: 0.75rem 1.5rem;
-      background: #324fff;
+      padding: 0.6rem 1.2rem;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       color: white;
-      transition: var(--transition-smooth);
+      transition: all 0.3s ease;
+      font-family: inherit;
     }
+
+    .btn-primary { background: #324fff; }
+    .btn-secondary { background: rgba(50, 79, 255, 0.1); color: #324fff; border: 1px solid #324fff; }
+
     button:hover {
       filter: brightness(1.1);
-      transform: scale(1.02);
+      transform: translateY(-2px);
     }
 
     .framework-watermark {
@@ -60,6 +70,12 @@ export class LitWidget extends LitElement {
       z-index: 0;
       transform: rotate(var(--wm-rotate, -15deg)) scale(var(--wm-scale, 1));
       transition: var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    :host(.is-glowing) .lit-widget {
+      box-shadow: inset 0 0 50px rgba(50, 71, 94, 0.3), 0 0 20px rgba(50, 71, 94, 0.4);
+      background: rgba(50, 71, 94, 0.05) !important;
     }
 
     .framework-watermark svg {
@@ -72,7 +88,7 @@ export class LitWidget extends LitElement {
 
   connectedCallback() {
     super.connectedCallback()
-    this._unsubscribe = sharedStore.subscribe((newCount) => {
+    this._unsubscribe = sharedStateQueue.subscribe((newCount) => {
       this.count = newCount
     })
   }
@@ -84,10 +100,14 @@ export class LitWidget extends LitElement {
 
   render() {
     return html`
-      <div style="position: relative; z-index: 1;">
+      <div class="lit-widget" style="position: relative; z-index: 1;">
         <h3>Lit Widget</h3>
         <p>This is a Lit component inside a Web Component.</p>
-        <button @click=${this._increment}>Count is ${this.count}</button>
+        <div class="counter-controls">
+          <button @click=${this._decrement} class="btn-secondary">-1</button>
+          <div class="count-display">Count is ${this.count}</div>
+          <button @click=${this._increment} class="btn-primary">+1</button>
+        </div>
       </div>
       <div class="framework-watermark">
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -99,7 +119,11 @@ export class LitWidget extends LitElement {
   }
 
   private _increment() {
-    sharedStore.increment()
+    eventBus.emit('MFE_COUNT_REQUEST', { framework: 'Lit', type: 'INCREMENT' });
+  }
+
+  private _decrement() {
+    eventBus.emit('MFE_COUNT_REQUEST', { framework: 'Lit', type: 'DECREMENT' });
   }
 }
 

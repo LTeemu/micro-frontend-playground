@@ -1,28 +1,60 @@
+import { useRef } from 'react'
 import { useSharedCount } from '../hooks/useSharedCount'
+import { eventBus } from '@mfe/shared'
 
 function ReactWidget() {
-    const [count, increment] = useSharedCount()
+    const [count] = useSharedCount()
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    const handleIncrement = () => {
+        eventBus.emit('MFE_COUNT_REQUEST', {
+            framework: 'React',
+            type: 'INCREMENT'
+        });
+    };
+
+    const handleCountChange = (type: "INCREMENT" | "DECREMENT") => {
+    eventBus.emit('MFE_COUNT_REQUEST', {
+        framework: 'React',
+        type
+    });
+};
+
 
     return (
-        <div className="react-widget-inner" style={{ padding: 'var(--card-padding)', textAlign: 'left', color: 'var(--text-primary)', position: 'relative', height: '100%', boxSizing: 'border-box' }}>
+        <div
+            ref={containerRef}
+            className={`react-widget-inner`}
+            style={{
+                padding: 'var(--card-padding)',
+                textAlign: 'left',
+                color: 'var(--text-primary)',
+                position: 'relative',
+                height: '100%',
+                boxSizing: 'border-box',
+                transition: 'all 0.5s ease'
+            }}
+        >
             <div style={{ position: 'relative', zIndex: 1 }}>
                 <h3 style={{ color: '#61dafb', marginBottom: '1.5rem', fontSize: '1.25rem' }}>React Widget</h3>
                 <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>This is a React component inside a Web Component.</p>
-                <button
-                    onClick={increment}
-                    style={{
-                        padding: '0.75rem 1.5rem',
-                        background: '#61dafb',
-                        border: 'none',
-                        borderRadius: '8px',
-                        cursor: 'pointer',
-                        fontWeight: '600',
-                        color: '#000',
-                        transition: 'var(--transition-smooth)'
-                    }}
-                >
-                    Count is {count}
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <button
+                        onClick={() => handleCountChange("DECREMENT")}
+                        style={{ padding: '0.6rem 1rem', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, color: '#61dafb', background: 'rgba(97, 218, 251, 0.08)' }}
+                    >
+                        -1
+                    </button>
+
+                    <div style={{ fontWeight: 600 }}>Count is {count}</div>
+
+                    <button
+                        onClick={() => handleCountChange("INCREMENT")}
+                        style={{ padding: '0.6rem 1rem', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, color: '#000', background: '#61dafb' }}
+                    >
+                        +1
+                    </button>
+                </div>
             </div>
             <div className="framework-watermark">
                 <svg viewBox="-11.5 -10.23174 23 20.46348" xmlns="http://www.w3.org/2000/svg">

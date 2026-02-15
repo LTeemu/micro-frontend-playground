@@ -102,3 +102,25 @@
     border-color: rgba(255, 255, 255, 0.2);
     transform: translateY(-4px);
 }
+
+/* Skeleton Animation & Utilities */
+@keyframes skeleton-blink {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.skeleton {
+    background: var(--text-primary);
+    border-radius: 8px;
+    animation: skeleton-blink 1.2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
